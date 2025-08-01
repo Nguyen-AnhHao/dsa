@@ -418,7 +418,7 @@ void TextBuffer::undo() {
         while (historyManager->canUndo()) {
             Action tempAct = historyManager->popUndo();
             if (tempAct.type == "sort_delete") {
-                tempActions.insertAtHead(tempAct); // rebuild original left->right order
+                tempActions.insertAtTail(tempAct); // rebuild original left->right order
             } else {
                 // non sort_delete: put back for future undos
                 historyManager->addAction(tempAct.type, tempAct.pos, tempAct.ch);
